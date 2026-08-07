@@ -1,0 +1,46 @@
+ALGORITHM SomElementsDistincts
+
+VAR
+    tab1 : ARRAY_OF INTEGER := [3, 1, 7, 9];
+    tab2 : ARRAY_OF INTEGER := [2, 4, 1, 9, 3];
+    i, j : INTEGER;
+    trouve : BOOLEAN;
+    somme : INTEGER := 0;
+
+BEGIN
+
+    // Parcourir le premier tableau
+    FOR i FROM 0 TO tab1.length - 1 DO
+        trouve := FALSE;
+
+        FOR j FROM 0 TO tab2.length - 1 DO
+            IF tab1[i] = tab2[j] THEN
+                trouve := TRUE;
+                BREAK;
+            END_IF
+        END_FOR
+
+        IF trouve = FALSE THEN
+            somme := somme + tab1[i];
+        END_IF
+    END_FOR
+
+    // Parcourir le deuxième tableau
+    FOR i FROM 0 TO tab2.length - 1 DO
+        trouve := FALSE;
+
+        FOR j FROM 0 TO tab1.length - 1 DO
+            IF tab2[i] = tab1[j] THEN
+                trouve := TRUE;
+                BREAK;
+            END_IF
+        END_FOR
+
+        IF trouve = FALSE THEN
+            somme := somme + tab2[i];
+        END_IF
+    END_FOR
+
+    Write("Somme = ", somme);
+
+END
